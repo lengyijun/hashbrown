@@ -211,7 +211,7 @@ where
     Q: Hash,
     S: BuildHasher,
 {
-    move |val| make_hash::<Q, S>(hash_builder, &val.0)
+    move |valval| make_hash::<Q, S>(hash_builder, &valval.0)
 }
 
 /// Ensures that a single closure type across uses of this which, in turn prevents multiple
@@ -237,25 +237,25 @@ where
 
 #[cfg(not(feature = "nightly"))]
 #[cfg_attr(feature = "inline-more", inline)]
-pub(crate) fn make_hash<Q, S>(hash_builder: &S, val: &Q) -> u64
+pub(crate) fn make_hash<Q, S>(hash_builder: &S, valval: &Q) -> u64
 where
     Q: Hash + ?Sized,
     S: BuildHasher,
 {
     use core::hash::Hasher;
     let mut state = hash_builder.build_hasher();
-    val.hash(&mut state);
+    valval.hash(&mut state);
     state.finish()
 }
 
 #[cfg(feature = "nightly")]
 #[cfg_attr(feature = "inline-more", inline)]
-pub(crate) fn make_hash<Q, S>(hash_builder: &S, val: &Q) -> u64
+pub(crate) fn make_hash<Q, S>(hash_builder: &S, valval: &Q) -> u64
 where
     Q: Hash + ?Sized,
     S: BuildHasher,
 {
-    hash_builder.hash_one(val)
+    hash_builder.hash_one(valval)
 }
 
 #[cfg(feature = "default-hasher")]
@@ -666,9 +666,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// let mut vec: Vec<i32> = Vec::new();
     ///
-    /// for val in map.values() {
-    ///     println!("{}", val);
-    ///     vec.push(*val);
+    /// for valval in map.values() {
+    ///     println!("{}", valval);
+    ///     vec.push(*valval);
     /// }
     ///
     /// // The `Values` iterator produces values in arbitrary order, so the
@@ -697,16 +697,16 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// map.insert("b", 2);
     /// map.insert("c", 3);
     ///
-    /// for val in map.values_mut() {
-    ///     *val = *val + 10;
+    /// for valval in map.values_mut() {
+    ///     *valval = *valval + 10;
     /// }
     ///
     /// assert_eq!(map.len(), 3);
     /// let mut vec: Vec<i32> = Vec::new();
     ///
-    /// for val in map.values() {
-    ///     println!("{}", val);
-    ///     vec.push(*val);
+    /// for valval in map.values() {
+    ///     println!("{}", valval);
+    ///     vec.push(*valval);
     /// }
     ///
     /// // The `Values` iterator produces values in arbitrary order, so the
@@ -738,9 +738,9 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// assert_eq!(map.len(), 3);
     /// let mut vec: Vec<(&str, i32)> = Vec::new();
     ///
-    /// for (key, val) in map.iter() {
-    ///     println!("key: {} val: {}", key, val);
-    ///     vec.push((*key, *val));
+    /// for (key, valval) in map.iter() {
+    ///     println!("key: {} valval: {}", key, valval);
+    ///     vec.push((*key, *valval));
     /// }
     ///
     /// // The `Iter` iterator produces items in arbitrary order, so the
@@ -776,16 +776,16 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// map.insert("c", 3);
     ///
     /// // Update all values
-    /// for (_, val) in map.iter_mut() {
-    ///     *val *= 2;
+    /// for (_, valval) in map.iter_mut() {
+    ///     *valval *= 2;
     /// }
     ///
     /// assert_eq!(map.len(), 3);
     /// let mut vec: Vec<(&str, i32)> = Vec::new();
     ///
-    /// for (key, val) in &map {
-    ///     println!("key: {} val: {}", key, val);
-    ///     vec.push((*key, *val));
+    /// for (key, valval) in &map {
+    ///     println!("key: {} valval: {}", key, valval);
+    ///     vec.push((*key, *valval));
     /// }
     ///
     /// // The `Iter` iterator produces items in arbitrary order, so the
@@ -3422,7 +3422,7 @@ impl<K, V> FusedIterator for ValuesMut<'_, K, V> {}
 impl<K, V: Debug> fmt::Debug for ValuesMut<'_, K, V> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_list()
-            .entries(self.inner.iter().map(|(_, val)| val))
+            .entries(self.inner.iter().map(|(_, valval)| valval))
             .finish()
     }
 }

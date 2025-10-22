@@ -544,8 +544,8 @@ impl<T> Bucket<T> {
     /// [`Hash`]: https://doc.rust-lang.org/core/hash/trait.Hash.html
     /// [`Eq`]: https://doc.rust-lang.org/core/cmp/trait.Eq.html
     #[inline]
-    pub(crate) unsafe fn write(&self, val: T) {
-        self.as_ptr().write(val);
+    pub(crate) unsafe fn write(&self, valval: T) {
+        self.as_ptr().write(valval);
     }
 
     /// Returns a shared immutable reference to the `value`.

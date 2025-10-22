@@ -112,7 +112,7 @@ where
     /// let bump = Bump::new();
     /// let mut table = HashTable::new_in(&bump);
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// // The created HashTable holds none elements
     /// assert_eq!(table.len(), 0);
@@ -155,7 +155,7 @@ where
     /// let bump = Bump::new();
     /// let mut table = HashTable::with_capacity_in(5, &bump);
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// // The created HashTable holds none elements
     /// assert_eq!(table.len(), 0);
@@ -208,12 +208,12 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&1), 1, hasher);
     /// table.insert_unique(hasher(&2), 2, hasher);
     /// table.insert_unique(hasher(&3), 3, hasher);
-    /// assert_eq!(table.find(hasher(&2), |&val| val == 2), Some(&2));
-    /// assert_eq!(table.find(hasher(&4), |&val| val == 4), None);
+    /// assert_eq!(table.find(hasher(&2), |&valval| valval == 2), Some(&2));
+    /// assert_eq!(table.find(hasher(&4), |&valval| valval == 4), None);
     /// # }
     /// # fn main() {
     /// #     #[cfg(feature = "nightly")]
@@ -245,13 +245,13 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
-    /// table.insert_unique(hasher(&1), (1, "a"), |val| hasher(&val.0));
-    /// if let Some(val) = table.find_mut(hasher(&1), |val| val.0 == 1) {
-    ///     val.1 = "b";
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
+    /// table.insert_unique(hasher(&1), (1, "a"), |valval| hasher(&valval.0));
+    /// if let Some(valval) = table.find_mut(hasher(&1), |valval| valval.0 == 1) {
+    ///     valval.1 = "b";
     /// }
-    /// assert_eq!(table.find(hasher(&1), |val| val.0 == 1), Some(&(1, "b")));
-    /// assert_eq!(table.find(hasher(&2), |val| val.0 == 2), None);
+    /// assert_eq!(table.find(hasher(&1), |valval| valval.0 == 1), Some(&(1, "b")));
+    /// assert_eq!(table.find(hasher(&2), |valval| valval.0 == 2), None);
     /// # }
     /// # fn main() {
     /// #     #[cfg(feature = "nightly")]
@@ -283,12 +283,12 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
-    /// table.insert_unique(hasher(&1), (1, "a"), |val| hasher(&val.0));
-    /// if let Ok(entry) = table.find_entry(hasher(&1), |val| val.0 == 1) {
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
+    /// table.insert_unique(hasher(&1), (1, "a"), |valval| hasher(&valval.0));
+    /// if let Ok(entry) = table.find_entry(hasher(&1), |valval| valval.0 == 1) {
     ///     entry.remove();
     /// }
-    /// assert_eq!(table.find(hasher(&1), |val| val.0 == 1), None);
+    /// assert_eq!(table.find(hasher(&1), |valval| valval.0 == 1), None);
     /// # }
     /// # fn main() {
     /// #     #[cfg(feature = "nightly")]
@@ -338,17 +338,17 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
-    /// table.insert_unique(hasher(&1), (1, "a"), |val| hasher(&val.0));
-    /// if let Entry::Occupied(entry) = table.entry(hasher(&1), |val| val.0 == 1, |val| hasher(&val.0))
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
+    /// table.insert_unique(hasher(&1), (1, "a"), |valval| hasher(&valval.0));
+    /// if let Entry::Occupied(entry) = table.entry(hasher(&1), |valval| valval.0 == 1, |valval| hasher(&valval.0))
     /// {
     ///     entry.remove();
     /// }
-    /// if let Entry::Vacant(entry) = table.entry(hasher(&2), |val| val.0 == 2, |val| hasher(&val.0)) {
+    /// if let Entry::Vacant(entry) = table.entry(hasher(&2), |valval| valval.0 == 2, |valval| hasher(&valval.0)) {
     ///     entry.insert((2, "b"));
     /// }
-    /// assert_eq!(table.find(hasher(&1), |val| val.0 == 1), None);
-    /// assert_eq!(table.find(hasher(&2), |val| val.0 == 2), Some(&(2, "b")));
+    /// assert_eq!(table.find(hasher(&1), |valval| valval.0 == 1), None);
+    /// assert_eq!(table.find(hasher(&2), |valval| valval.0 == 2), Some(&(2, "b")));
     /// # }
     /// # fn main() {
     /// #     #[cfg(feature = "nightly")]
@@ -393,7 +393,7 @@ where
     ///
     /// let mut v = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// v.insert_unique(hasher(&1), 1, hasher);
     /// # }
     /// # fn main() {
@@ -427,7 +427,7 @@ where
     ///
     /// let mut v = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// v.insert_unique(hasher(&1), 1, hasher);
     /// v.clear();
     /// assert!(v.is_empty());
@@ -458,7 +458,7 @@ where
     ///
     /// let mut table = HashTable::with_capacity(100);
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&1), 1, hasher);
     /// table.insert_unique(hasher(&2), 2, hasher);
     /// assert!(table.capacity() >= 100);
@@ -494,7 +494,7 @@ where
     ///
     /// let mut table = HashTable::with_capacity(100);
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&1), 1, hasher);
     /// table.insert_unique(hasher(&2), 2, hasher);
     /// assert!(table.capacity() >= 100);
@@ -538,7 +538,7 @@ where
     ///
     /// let mut table: HashTable<i32> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.reserve(10, hasher);
     /// assert!(table.capacity() >= 10);
     /// # }
@@ -573,7 +573,7 @@ where
     ///
     /// let mut table: HashTable<i32> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table
     ///     .try_reserve(10, hasher)
     ///     .expect("why is the test harness OOMing on 10 bytes?");
@@ -615,7 +615,7 @@ where
     /// use std::hash::BuildHasher;
     ///
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// let mut v = HashTable::new();
     /// assert_eq!(v.len(), 0);
     /// v.insert_unique(hasher(&1), 1, hasher);
@@ -641,7 +641,7 @@ where
     /// use std::hash::BuildHasher;
     ///
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// let mut v = HashTable::new();
     /// assert!(v.is_empty());
     /// v.insert_unique(hasher(&1), 1, hasher);
@@ -669,7 +669,7 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&"a"), "b", hasher);
     /// table.insert_unique(hasher(&"b"), "b", hasher);
     ///
@@ -704,22 +704,22 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&1), 1, hasher);
     /// table.insert_unique(hasher(&2), 2, hasher);
     /// table.insert_unique(hasher(&3), 3, hasher);
     ///
     /// // Update all values
-    /// for val in table.iter_mut() {
-    ///     *val *= 2;
+    /// for valval in table.iter_mut() {
+    ///     *valval *= 2;
     /// }
     ///
     /// assert_eq!(table.len(), 3);
     /// let mut vec: Vec<i32> = Vec::new();
     ///
-    /// for val in &table {
-    ///     println!("val: {}", val);
-    ///     vec.push(*val);
+    /// for valval in &table {
+    ///     println!("valval: {}", valval);
+    ///     vec.push(*valval);
     /// }
     ///
     /// // The `Iter` iterator produces items in arbitrary order, so the
@@ -758,7 +758,7 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&"a"), "a", hasher);
     /// table.insert_unique(hasher(&"a"), "b", hasher);
     /// table.insert_unique(hasher(&"b"), "c", hasher);
@@ -797,22 +797,22 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&1), 2, hasher);
     /// table.insert_unique(hasher(&1), 3, hasher);
     /// table.insert_unique(hasher(&2), 5, hasher);
     ///
     /// // Update matching values
-    /// for val in table.iter_hash_mut(hasher(&1)) {
-    ///     *val *= 2;
+    /// for valval in table.iter_hash_mut(hasher(&1)) {
+    ///     *valval *= 2;
     /// }
     ///
     /// assert_eq!(table.len(), 3);
     /// let mut vec: Vec<i32> = Vec::new();
     ///
-    /// for val in &table {
-    ///     println!("val: {}", val);
-    ///     vec.push(*val);
+    /// for valval in &table {
+    ///     println!("valval: {}", valval);
+    ///     vec.push(*valval);
     /// }
     ///
     /// // The values will contain 4 and 6 and may contain either 5 or 10.
@@ -847,7 +847,7 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for x in 1..=6 {
     ///     table.insert_unique(hasher(&x), x, hasher);
     /// }
@@ -882,7 +882,7 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for x in 1..=3 {
     ///     table.insert_unique(hasher(&x), x, hasher);
     /// }
@@ -928,7 +928,7 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for x in 0..8 {
     ///     table.insert_unique(hasher(&x), x, hasher);
     /// }
@@ -983,7 +983,7 @@ where
     ///
     /// let mut libraries: HashTable<(&str, u32)> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for (k, v) in [
     ///     ("Bodleian Library", 1602),
     ///     ("Athenæum", 1807),
@@ -994,7 +994,7 @@ where
     /// }
     ///
     /// let keys = ["Athenæum", "Library of Congress"];
-    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, valval| keys[i] == valval.0);
     /// assert_eq!(
     ///     got,
     ///     [Some(&mut ("Athenæum", 1807)), Some(&mut ("Library of Congress", 1800))],
@@ -1002,7 +1002,7 @@ where
     ///
     /// // Missing keys result in None
     /// let keys = ["Athenæum", "New York Public Library"];
-    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, valval| keys[i] == valval.0);
     /// assert_eq!(got, [Some(&mut ("Athenæum", 1807)), None]);
     /// # }
     /// # fn main() {
@@ -1019,7 +1019,7 @@ where
     ///
     /// let mut libraries: HashTable<(&str, u32)> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for (k, v) in [
     ///     ("Athenæum", 1807),
     ///     ("Library of Congress", 1800),
@@ -1029,7 +1029,7 @@ where
     ///
     /// // Duplicate keys result in a panic!
     /// let keys = ["Athenæum", "Athenæum"];
-    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, valval| keys[i] == valval.0);
     /// # }
     /// # fn main() {
     /// #     #[cfg(feature = "nightly")]
@@ -1075,7 +1075,7 @@ where
     ///
     /// let mut libraries: HashTable<(&str, u32)> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for (k, v) in [
     ///     ("Bodleian Library", 1602),
     ///     ("Athenæum", 1807),
@@ -1086,7 +1086,7 @@ where
     /// }
     ///
     /// let keys = ["Athenæum", "Library of Congress"];
-    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, valval| keys[i] == valval.0);
     /// assert_eq!(
     ///     got,
     ///     [Some(&mut ("Athenæum", 1807)), Some(&mut ("Library of Congress", 1800))],
@@ -1094,7 +1094,7 @@ where
     ///
     /// // Missing keys result in None
     /// let keys = ["Athenæum", "New York Public Library"];
-    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+    /// let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, valval| keys[i] == valval.0);
     /// assert_eq!(got, [Some(&mut ("Athenæum", 1807)), None]);
     /// # }
     /// # fn main() {
@@ -1210,7 +1210,7 @@ where
 ///
 /// let mut table = HashTable::new();
 /// let hasher = DefaultHashBuilder::default();
-/// let hasher = |val: &_| hasher.hash_one(val);
+/// let hasher = |valval: &_| hasher.hash_one(valval);
 /// for x in ["a", "b", "c"] {
 ///     table.insert_unique(hasher(&x), x, hasher);
 /// }
@@ -1262,7 +1262,7 @@ where
     ///
     /// let mut table = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// for x in ["a", "b"] {
     ///     table.insert_unique(hasher(&x), x, hasher);
     /// }
@@ -1292,7 +1292,7 @@ where
     ///
     /// let mut table = HashTable::<&str>::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// match table.entry(hasher(&"a"), |&x| x == "a", hasher) {
     ///     Entry::Vacant(_) => {}
@@ -1333,7 +1333,7 @@ where
     ///
     /// let mut table: HashTable<&str> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// let entry = table
     ///     .entry(hasher(&"horseyland"), |&x| x == "horseyland", hasher)
@@ -1370,7 +1370,7 @@ where
     ///
     /// let mut table: HashTable<&str> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// // nonexistent key
     /// table
@@ -1415,10 +1415,10 @@ where
     ///
     /// let mut table: HashTable<String> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// table
-    ///     .entry(hasher("poneyland"), |x| x == "poneyland", |val| hasher(val))
+    ///     .entry(hasher("poneyland"), |x| x == "poneyland", |valval| hasher(valval))
     ///     .or_insert_with(|| "poneyland".to_string());
     ///
     /// assert!(table
@@ -1450,7 +1450,7 @@ where
     ///
     /// let mut table: HashTable<(&str, u32)> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// table
     ///     .entry(
@@ -1510,7 +1510,7 @@ where
 ///
 /// let mut table = HashTable::new();
 /// let hasher = DefaultHashBuilder::default();
-/// let hasher = |val: &_| hasher.hash_one(val);
+/// let hasher = |valval: &_| hasher.hash_one(valval);
 /// for x in ["a", "b", "c"] {
 ///     table.insert_unique(hasher(&x), x, hasher);
 /// }
@@ -1593,7 +1593,7 @@ where
     ///
     /// let mut table: HashTable<&str> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// // The table is empty
     /// assert!(table.is_empty() && table.capacity() == 0);
     ///
@@ -1617,9 +1617,9 @@ where
     /// ```
     #[cfg_attr(feature = "inline-more", inline)]
     pub fn remove(self) -> (T, VacantEntry<'a, T, A>) {
-        let (val, slot) = unsafe { self.table.raw.remove(self.bucket) };
+        let (valval, slot) = unsafe { self.table.raw.remove(self.bucket) };
         (
-            val,
+            valval,
             VacantEntry {
                 hash: self.hash,
                 insert_slot: slot,
@@ -1641,7 +1641,7 @@ where
     ///
     /// let mut table: HashTable<&str> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&"poneyland"), "poneyland", hasher);
     ///
     /// match table.entry(hasher(&"poneyland"), |&x| x == "poneyland", hasher) {
@@ -1677,7 +1677,7 @@ where
     ///
     /// let mut table: HashTable<(&str, u32)> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&"poneyland"), ("poneyland", 12), |(k, _)| hasher(&k));
     ///
     /// assert_eq!(
@@ -1730,7 +1730,7 @@ where
     ///
     /// let mut table: HashTable<(&str, u32)> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     /// table.insert_unique(hasher(&"poneyland"), ("poneyland", 12), |(k, _)| hasher(&k));
     ///
     /// assert_eq!(
@@ -1786,7 +1786,7 @@ where
 ///
 /// let mut table: HashTable<&str> = HashTable::new();
 /// let hasher = DefaultHashBuilder::default();
-/// let hasher = |val: &_| hasher.hash_one(val);
+/// let hasher = |valval: &_| hasher.hash_one(valval);
 ///
 /// let entry_v: VacantEntry<_, _> = match table.entry(hasher(&"a"), |&x| x == "a", hasher) {
 ///     Entry::Vacant(view) => view,
@@ -1844,7 +1844,7 @@ where
     ///
     /// let mut table: HashTable<&str> = HashTable::new();
     /// let hasher = DefaultHashBuilder::default();
-    /// let hasher = |val: &_| hasher.hash_one(val);
+    /// let hasher = |valval: &_| hasher.hash_one(valval);
     ///
     /// if let Entry::Vacant(o) = table.entry(hasher(&"poneyland"), |&x| x == "poneyland", hasher) {
     ///     o.insert("poneyland");
@@ -1899,7 +1899,7 @@ where
 ///
 /// let mut table: HashTable<&str> = HashTable::new();
 /// let hasher = DefaultHashBuilder::default();
-/// let hasher = |val: &_| hasher.hash_one(val);
+/// let hasher = |valval: &_| hasher.hash_one(valval);
 ///
 /// let entry_v: AbsentEntry<_, _> = table.find_entry(hasher(&"a"), |&x| x == "a").unwrap_err();
 /// entry_v
@@ -2356,7 +2356,7 @@ where
 
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next(|val| (self.f)(val))
+        self.inner.next(|valval| (self.f)(valval))
     }
 
     #[inline]

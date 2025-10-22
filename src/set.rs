@@ -13,7 +13,7 @@ use crate::DefaultHashBuilder;
 // =============================
 //
 // Iteration over zero sized values is a noop. There is no need
-// for `bucket.val` in the case of HashSet. I suppose we would need HKT
+// for `bucket.valval` in the case of HashSet. I suppose we would need HKT
 // to get rid of it properly.
 
 /// A hash set implemented as a `HashMap` where the value is `()`.
